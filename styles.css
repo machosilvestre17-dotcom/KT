@@ -1,0 +1,459 @@
+/* ===========================================================
+   Kitutes da Terra — folha de estilos
+   Paleta inspirada em terracota, óleo de palma e milho torrado
+   =========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap');
+
+:root{
+    --terracota: #BD5630;
+    --terracota-escuro: #9A4226;
+    --cafe: #3B2418;
+    --ocre: #D9A53B;
+    --creme: #FBF1E2;
+    --palma: #4B6043;
+    --branco: #FFFDF8;
+    --texto: #2A1B12;
+
+    --fonte-titulo: "Fraunces", Georgia, serif;
+    --fonte-corpo: "Work Sans", Arial, sans-serif;
+
+    --raio: 14px;
+    --sombra: 0 8px 24px rgba(59, 36, 24, 0.12);
+}
+
+*{ box-sizing: border-box; }
+
+html{ scroll-behavior: smooth; }
+
+body{
+    margin: 0;
+    font-family: var(--fonte-corpo);
+    background-color: var(--creme);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+a{ color: inherit; }
+
+img{ max-width: 100%; display: block; }
+
+/* ---------- Padrão decorativo (motivo geométrico) ---------- */
+.faixa-padrao{
+    height: 10px;
+    width: 100%;
+    background: repeating-linear-gradient(
+        45deg,
+        var(--ocre) 0 10px,
+        var(--terracota) 10px 20px
+    );
+}
+
+/* ---------- Cabeçalho ---------- */
+.topo{
+    background: linear-gradient(160deg, var(--cafe) 0%, #4d2c1c 100%);
+    color: var(--branco);
+}
+
+.topo-conteudo{
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 28px 24px 18px;
+    text-align: center;
+}
+
+.marca{
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    justify-content: center;
+}
+
+.marca svg{ width: 46px; height: 46px; flex-shrink: 0; }
+
+.topo h1{
+    font-family: var(--fonte-titulo);
+    font-weight: 700;
+    font-size: clamp(1.8rem, 4vw, 2.6rem);
+    margin: 0;
+    letter-spacing: 0.5px;
+}
+
+.topo .slogan{
+    margin: 6px 0 0;
+    color: var(--ocre);
+    font-style: italic;
+    font-size: 1rem;
+}
+
+nav.menu-principal{
+    background: rgba(0,0,0,0.18);
+    border-top: 1px solid rgba(255,255,255,0.12);
+}
+
+nav.menu-principal ul{
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+nav.menu-principal li a{
+    display: block;
+    padding: 14px 18px;
+    color: var(--branco);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.3px;
+    border-bottom: 3px solid transparent;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+nav.menu-principal li a:hover,
+nav.menu-principal li a.ativo{
+    border-bottom-color: var(--ocre);
+    color: var(--ocre);
+}
+
+/* ---------- Banner / Hero ---------- */
+.banner{
+    position: relative;
+    text-align: center;
+    padding: 90px 20px 70px;
+    background: radial-gradient(circle at 50% 0%, var(--terracota) 0%, var(--terracota-escuro) 70%);
+    color: var(--branco);
+    overflow: hidden;
+}
+
+.banner::before{
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(135deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 26px);
+    pointer-events: none;
+}
+
+.banner h2{
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    margin: 0 0 12px;
+    position: relative;
+}
+
+.banner p{
+    max-width: 480px;
+    margin: 0 auto 26px;
+    position: relative;
+    font-size: 1.05rem;
+    color: var(--creme);
+}
+
+.botao{
+    display: inline-block;
+    padding: 13px 30px;
+    border: none;
+    border-radius: 999px;
+    background-color: var(--ocre);
+    color: var(--cafe);
+    font-weight: 600;
+    font-size: 0.98rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+    position: relative;
+}
+
+.botao:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0,0,0,0.25);
+}
+
+.botao.secundario{
+    background-color: transparent;
+    border: 2px solid var(--branco);
+    color: var(--branco);
+}
+
+/* ---------- Secções gerais ---------- */
+section{
+    padding: 56px 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.titulo-secção, section > h2{
+    font-family: var(--fonte-titulo);
+    font-size: clamp(1.5rem, 3vw, 2.1rem);
+    text-align: center;
+    color: var(--terracota-escuro);
+    margin-top: 0;
+}
+
+.eyebrow{
+    display: block;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 0.78rem;
+    color: var(--palma);
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.sobre p, .intro-texto{
+    max-width: 680px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 1.05rem;
+}
+
+/* ---------- Cartões de pratos ---------- */
+.grelha-pratos{
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 26px;
+    margin-top: 36px;
+}
+
+.prato{
+    background: var(--branco);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    transition: transform 0.2s ease;
+}
+
+.prato:hover{ transform: translateY(-4px); }
+
+.prato-ilustracao{
+    height: 170px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--ocre), var(--terracota));
+    overflow: hidden;
+}
+
+.prato-ilustracao svg{ width: 72px; height: 72px; }
+
+.prato-ilustracao img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.prato-corpo{
+    padding: 20px 22px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.prato-corpo h3{
+    font-family: var(--fonte-titulo);
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+}
+
+.prato-corpo p{
+    margin: 0 0 16px;
+    flex: 1;
+    font-size: 0.96rem;
+    color: #4a382c;
+}
+
+.prato-preco{
+    font-weight: 600;
+    color: var(--terracota-escuro);
+    margin-bottom: 14px;
+}
+
+.link-prato{
+    align-self: flex-start;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--palma);
+    border-bottom: 2px solid var(--ocre);
+    padding-bottom: 2px;
+}
+
+.link-prato:hover{ color: var(--terracota-escuro); }
+
+/* ---------- Página de prato individual ---------- */
+.prato-hero{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 320px;
+    border-radius: var(--raio);
+    background: linear-gradient(135deg, var(--terracota), var(--ocre));
+    margin-bottom: 30px;
+    overflow: hidden;
+}
+
+.prato-hero svg{ width: 130px; height: 130px; }
+
+.prato-hero img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.ficha-prato{
+    background: var(--branco);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    padding: 32px 36px;
+}
+
+.ficha-prato h2{ text-align: left; }
+
+.ficha-prato .preco-destaque{
+    display: inline-block;
+    background: var(--palma);
+    color: var(--branco);
+    padding: 8px 18px;
+    border-radius: 999px;
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.ficha-prato ul{ padding-left: 22px; }
+.ficha-prato li{ margin-bottom: 6px; }
+
+.voltar-menu{
+    display: inline-block;
+    margin-top: 24px;
+    font-weight: 600;
+    color: var(--terracota-escuro);
+    text-decoration: none;
+}
+
+.voltar-menu:hover{ text-decoration: underline; }
+
+/* ---------- Formulários (reservas / login) ---------- */
+.cartao-formulario{
+    background: var(--branco);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    padding: 36px;
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.campo{ margin-bottom: 18px; }
+
+.campo label{
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    font-size: 0.92rem;
+}
+
+.campo input,
+.campo select,
+.campo textarea{
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid #e2d3bd;
+    border-radius: 8px;
+    font-family: var(--fonte-corpo);
+    font-size: 0.98rem;
+    background: var(--creme);
+}
+
+.campo input:focus,
+.campo select:focus,
+.campo textarea:focus{
+    outline: 3px solid rgba(189, 86, 48, 0.35);
+    border-color: var(--terracota);
+}
+
+.linha-dupla{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.mensagem-estado{
+    margin-top: 16px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    display: none;
+}
+
+.mensagem-estado.sucesso{
+    display: block;
+    background: #e7f0e3;
+    color: var(--palma);
+}
+
+.mensagem-estado.erro{
+    display: block;
+    background: #fbe4e0;
+    color: #8a2a17;
+}
+
+/* ---------- Contacto ---------- */
+.grelha-contacto{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+}
+
+.cartao-info{
+    background: var(--branco);
+    border-radius: var(--raio);
+    box-shadow: var(--sombra);
+    padding: 28px;
+}
+
+.cartao-info h3{
+    font-family: var(--fonte-titulo);
+    margin-top: 0;
+}
+
+.cartao-info p{ margin: 6px 0; }
+
+/* ---------- Rodapé ---------- */
+footer{
+    background: var(--cafe);
+    color: var(--creme);
+    text-align: center;
+    padding: 30px 20px 18px;
+    margin-top: 40px;
+}
+
+footer p{ margin: 4px 0; font-size: 0.9rem; }
+
+footer .rodape-links{ margin-bottom: 14px; }
+
+footer .rodape-links a{
+    color: var(--ocre);
+    text-decoration: none;
+    margin: 0 10px;
+    font-size: 0.88rem;
+}
+
+footer .rodape-links a:hover{ text-decoration: underline; }
+
+/* ---------- Utilitários ---------- */
+.centro{ text-align: center; }
+
+@media (max-width: 640px){
+    .grelha-contacto{ grid-template-columns: 1fr; }
+    .linha-dupla{ grid-template-columns: 1fr; }
+    .ficha-prato{ padding: 26px 22px; }
+}
+
+@media (prefers-reduced-motion: reduce){
+    *{ transition: none !important; animation: none !important; }
+}

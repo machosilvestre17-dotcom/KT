@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Área Reservada — Kitutes da Terra</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="faixa-padrao"></div>
+
+<header class="topo">
+    <div class="topo-conteudo">
+        <div class="marca">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="24" cy="24" r="22" stroke="#D9A53B" stroke-width="2"/>
+                <path d="M24 10c4 4 6 8 6 12s-2 8-6 12c-4-4-6-8-6-12s2-8 6-12z" fill="#D9A53B"/>
+            </svg>
+            <h1>Kitutes da Terra</h1>
+        </div>
+        <p class="slogan">O verdadeiro sabor da tradição angolana</p>
+    </div>
+    <nav class="menu-principal">
+        <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="reservas.html">Reservas</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section>
+    <span class="eyebrow">Equipa Kitutes da Terra</span>
+    <h2>Área Reservada</h2>
+
+    <form class="cartao-formulario" id="formLogin" novalidate>
+        <div class="campo">
+            <label for="usuario">Utilizador</label>
+            <input type="text" id="usuario" name="usuario" autocomplete="username" required>
+        </div>
+        <div class="campo">
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" name="senha" autocomplete="current-password" required>
+        </div>
+
+        <button type="submit" class="botao" style="width:100%;">Entrar</button>
+
+        <p class="mensagem-estado" id="mensagemLogin"></p>
+    </form>
+
+    <p class="centro" style="margin-top:18px; font-size:0.85rem; color:#7a6450;">
+        Demonstração: utilizador <strong>admin</strong> / senha <strong>1234</strong>
+    </p>
+</section>
+
+<footer>
+    <p>&copy; 2026 Kitutes da Terra — Todos os direitos reservados.</p>
+</footer>
+
+<script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservas — Kitutes da Terra</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="faixa-padrao"></div>
+
+<header class="topo">
+    <div class="topo-conteudo">
+        <div class="marca">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <circle cx="24" cy="24" r="22" stroke="#D9A53B" stroke-width="2"/>
+                <path d="M24 10c4 4 6 8 6 12s-2 8-6 12c-4-4-6-8-6-12s2-8 6-12z" fill="#D9A53B"/>
+            </svg>
+            <h1>Kitutes da Terra</h1>
+        </div>
+        <p class="slogan">O verdadeiro sabor da tradição angolana</p>
+    </div>
+    <nav class="menu-principal">
+        <ul>
+            <li><a href="index.html">Início</a></li>
+            <li><a href="index.html#sobre">Sobre Nós</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="reservas.html" class="ativo">Reservas</a></li>
+            <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+    </nav>
+</header>
+
+<section>
+    <span class="eyebrow">Garanta o seu lugar</span>
+    <h2>Reservar Mesa</h2>
+    <p class="intro-texto">Preencha o formulário e confirmaremos a sua reserva por telefone.</p>
+
+    <form class="cartao-formulario" id="formReserva" novalidate>
+        <div class="campo">
+            <label for="nome">Nome completo</label>
+            <input type="text" id="nome" name="nome" required>
+        </div>
+
+        <div class="linha-dupla">
+            <div class="campo">
+                <label for="data">Data</label>
+                <input type="date" id="data" name="data" required>
+            </div>
+            <div class="campo">
+                <label for="hora">Hora</label>
+                <input type="time" id="hora" name="hora" required>
+            </div>
+        </div>
+
+        <div class="linha-dupla">
+            <div class="campo">
+                <label for="pessoas">Número de pessoas</label>
+                <select id="pessoas" name="pessoas" required>
+                    <option value="">Selecione</option>
+                    <option>1</option><option>2</option><option>3</option>
+                    <option>4</option><option>5</option><option>6+</option>
+                </select>
+            </div>
+            <div class="campo">
+                <label for="telefone">Telefone</label>
+                <input type="tel" id="telefone" name="telefone" placeholder="9XX XXX XXX" required>
+            </div>
+        </div>
+
+        <div class="campo">
+            <label for="observacoes">Observações (opcional)</label>
+            <textarea id="observacoes" name="observacoes" rows="3"></textarea>
+        </div>
+
+        <button type="submit" class="botao" style="width:100%;">Confirmar Reserva</button>
+
+        <p class="mensagem-estado" id="mensagemReserva"></p>
+    </form>
+</section>
+
+<footer>
+    <div class="rodape-links">
+        <a href="index.html">Início</a>
+        <a href="menu.html">Menu</a>
+        <a href="reservas.html">Reservas</a>
+        <a href="contacto.html">Contacto</a>
+        <a href="login.html">Área Reservada</a>
+    </div>
+    <p>&copy; 2026 Kitutes da Terra — Todos os direitos reservados.</p>
+    <p>Contactos: 933 430 700 / 954 100 035 · Luanda, Angola</p>
+</footer>
+
+<script src="reservas.js"></script>
+</body>
+</html>
